@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 14:28:40 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 15:42:48 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 16:16:58 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -61,7 +61,7 @@ def main():
         print("Valid station created:")
         print(f"ID: {valid_station.station_id}")
         print(f"Name: {valid_station.name}")
-        print(f"Crew: {valid_station.crew_size}")
+        print(f"Crew: {valid_station.crew_size} people")
         print(f"Power: {valid_station.power_level}%")
         print(f"Oxygen: {valid_station.oxygen_level}%")
         if valid_station.is_operational:
@@ -86,9 +86,9 @@ def main():
         print("Valid station created:")
         print(f"ID: {invalid_station.station_id}")
         print(f"Name: {invalid_station.name}")
-        print(f"Crew: {invalid_station.crew_size}")
+        print(f"Crew: {invalid_station.crew_size} people")
         print(f"Power: {invalid_station.power_level}%")
-        print(f"Oxygene: {invalid_station.oxygen_level}%")
+        print(f"Oxygen: {invalid_station.oxygen_level}%")
         if invalid_station.is_operational:
             print("Status: Operational")
         else:
