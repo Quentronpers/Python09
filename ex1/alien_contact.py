@@ -6,14 +6,14 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 15:20:03 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 15:42:59 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/12 13:21:37 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from enum import Enum
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, ValidationError
 
 
 class ContactType(str, Enum):
@@ -79,7 +79,7 @@ class AlienContact(BaseModel):
 
         if self.contact_type == ContactType.TELEPATHIC\
                 and self.witness_count < 3:
-            raise ValueError("Telepathic contact requires"
+            raise ValueError("Telepathic contact requires "
                              "at least 3 witnesses")
 
         if self.signal_strength > 7.0\
@@ -139,9 +139,10 @@ def main():
         )
         print("Error: Invalid contact should not be created!")
 
-    except Exception as e:
+    except ValidationError as e:
         print("Expected validation error:")
-        print(f"{e}\n")
+        for error in e.errors():
+            print(error['msg'].replace("Value error, ", ""))
 
 
 if __name__ == "__main__":
