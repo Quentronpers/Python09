@@ -6,14 +6,14 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 15:43:50 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 16:14:04 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/12 13:26:05 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from enum import Enum
 from datetime import datetime
 from typing import List
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, ValidationError
 
 
 class Rank(str, Enum):
@@ -208,9 +208,10 @@ def main():
         )
         print("Error: Invalid mission should not be created!")
 
-    except Exception as e:
+    except ValidationError as e:
         print("Expected validation error:")
-        print(f"{e}\n")
+        for error in e.errors():
+            print(error['msg'].replace("Value error, ", ""))
 
 
 if __name__ == "__main__":
