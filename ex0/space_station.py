@@ -6,11 +6,11 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 14:28:40 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 16:16:58 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/12 13:14:01 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from datetime import datetime
 from typing import Optional
 
@@ -93,9 +93,10 @@ def main():
             print("Status: Operational")
         else:
             print("Status: Down")
-    except Exception as e:
+    except ValidationError as e:
         print("Expected validation error:")
-        print(e)
+        for error in e.errors():
+            print(error['msg'])
 
 
 if __name__ == "__main__":
