@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 15:43:50 by qdecross        #+#    #+#               #
-#  Updated: 2026/03/12 13:26:05 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/12 13:35:46 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -125,61 +125,57 @@ def main():
     print("\nSpace Mission Crew Validation")
     print("=" * 40)
 
-    try:
-        crew_members = [
-            CrewMember(
-                member_id="SC001",
-                name="Sarah Connor",
-                rank=Rank.COMMANDER,
-                age=35,
-                specialization="Mission Command",
-                years_experience=12,
-                is_active=True
-            ),
-            CrewMember(
-                member_id="JS002",
-                name="John Smith",
-                rank=Rank.LIEUTENANT,
-                age=29,
-                specialization="Navigation",
-                years_experience=6,
-                is_active=True
-            ),
-            CrewMember(
-                member_id="AJ003",
-                name="Alice Johnson",
-                rank=Rank.OFFICER,
-                age=24,
-                specialization="Engineering",
-                years_experience=2,
-                is_active=True
-            )
-        ]
-
-        valid_mission = SpaceMission(
-            mission_id="M2024_MARS",
-            mission_name="Mars Colony Establishment",
-            destination="Mars",
-            launch_date="2030-05-15T10:00:00Z",
-            duration_days=900,
-            crew=crew_members,
-            budget_millions=2500.0
+    crew_members = [
+        CrewMember(
+            member_id="SC001",
+            name="Sarah Connor",
+            rank=Rank.COMMANDER,
+            age=35,
+            specialization="Mission Command",
+            years_experience=12,
+            is_active=True
+        ),
+        CrewMember(
+            member_id="JS002",
+            name="John Smith",
+            rank=Rank.LIEUTENANT,
+            age=29,
+            specialization="Navigation",
+            years_experience=6,
+            is_active=True
+        ),
+        CrewMember(
+            member_id="AJ003",
+            name="Alice Johnson",
+            rank=Rank.OFFICER,
+            age=24,
+            specialization="Engineering",
+            years_experience=2,
+            is_active=True
         )
+    ]
 
-        print("\nValid mission created:")
-        print(f"Mission: {valid_mission.mission_name}")
-        print(f"ID: {valid_mission.mission_id}")
-        print(f"Destination: {valid_mission.destination}")
-        print(f"Duration: {valid_mission.duration_days} days")
-        print(f"Budget: ${valid_mission.budget_millions}M")
-        print(f"Crew size: {len(valid_mission.crew)}")
-        print("Crew members:")
-        for member in valid_mission.crew:
-            print(f" - {member.name} ({member.rank.value}) - "
-                  f"{member.specialization}")
+    valid_mission = SpaceMission(
+        mission_id="M2024_MARS",
+        mission_name="Mars Colony Establishment",
+        destination="Mars",
+        launch_date="2030-05-15T10:00:00Z",
+        duration_days=900,
+        crew=crew_members,
+        budget_millions=2500.0
+    )
 
-    except Exception as e:
-        print(f"Unexpected Error: {e}")
+    print("\nValid mission created:")
+    print(f"Mission: {valid_mission.mission_name}")
+    print(f"ID: {valid_mission.mission_id}")
+    print(f"Destination: {valid_mission.destination}")
+    print(f"Duration: {valid_mission.duration_days} days")
+    print(f"Budget: ${valid_mission.budget_millions}M")
+    print(f"Crew size: {len(valid_mission.crew)}")
+    print("Crew members:")
+    for member in valid_mission.crew:
+        print(f" - {member.name} ({member.rank.value}) - "
+              f"{member.specialization}")
 
     print("\n" + "=" * 40)
 

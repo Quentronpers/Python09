@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/12 15:20:03 by qdecross        #+#    #+#               #
-#  Updated: 2026/03/12 13:21:37 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/12 13:37:42 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -99,30 +99,25 @@ def main():
     print("\nAlien Contact Log Validation")
     print("=" * 30)
 
-    try:
-        valid_log = AlienContact(
-            contact_id="AC_2024_001",
-            timestamp="2024-10-31T23:45:00",
-            location="Area 51, Nevada",
-            contact_type=ContactType.RADIO,
-            signal_strength=8.5,
-            duration_minutes=45,
-            witness_count=5,
-            message_received="Greetings from Zeta Reticuli",
-            is_verified=True
-        )
-
-        print("Valid contact report:")
-        print(f"ID: {valid_log.contact_id}")
-        print(f"Type: {valid_log.contact_type.value}")
-        print(f"Location: {valid_log.location}")
-        print(f"Signal: {valid_log.signal_strength}/10")
-        print(f"Duration: {valid_log.duration_minutes} minutes")
-        print(f"Witnesses: {valid_log.witness_count}")
-        print(f"Message: '{valid_log.message_received}'")
-
-    except Exception as e:
-        print(f"Unexpected Error: {e}")
+    valid_log = AlienContact(
+        contact_id="AC_2024_001",
+        timestamp="2024-10-31T23:45:00",
+        location="Area 51, Nevada",
+        contact_type=ContactType.RADIO,
+        signal_strength=8.5,
+        duration_minutes=45,
+        witness_count=5,
+        message_received="Greetings from Zeta Reticuli",
+        is_verified=True
+    )
+    print("Valid contact report:")
+    print(f"ID: {valid_log.contact_id}")
+    print(f"Type: {valid_log.contact_type.value}")
+    print(f"Location: {valid_log.location}")
+    print(f"Signal: {valid_log.signal_strength}/10")
+    print(f"Duration: {valid_log.duration_minutes} minutes")
+    print(f"Witnesses: {valid_log.witness_count}")
+    print(f"Message: '{valid_log.message_received}'")
 
     print("\n" + "=" * 30)
 
